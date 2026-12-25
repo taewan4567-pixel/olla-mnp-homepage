@@ -2,6 +2,7 @@
    새 지역(예: 서울)은 아래 REGIONS 목록에 { id: 'seoul', name: {...}, places: [...], route: [...] } 묶음을 하나 더 넣으면
    관광지 안내 페이지의 지역 칸과 첫 화면 미리보기에 자동으로 나타납니다.
    언어 키: ko 한국어, en 영어, zh 중국어(간체), th 태국어, vi 베트남어
+   img: 사진 (대구시 누리집 공공누리 제1유형, 자르고 크기만 줄임), map: 지도 단추가 찾는 낱말
    tip: 관광지 카드에 붙는 안내 캐릭터 말풍선 (pose: point 또는 care, 그림 경로는 js/main.js 의 SITE.guide) */
 
 window.REGIONS = [
@@ -10,6 +11,8 @@ window.REGIONS = [
     name: { ko: '대구', en: 'Daegu', zh: '大邱', th: 'แทกู', vi: 'Daegu' },
     places: [
       {
+        img: 'assets/places/suseongmot.jpg',
+        map: { kakao: '수성못', google: '수성못 대구' },
         name: { ko: '수성못', en: 'Suseongmot Lake', zh: '寿城池', th: 'ทะเลสาบซูซอง (Suseongmot)', vi: 'Hồ Suseong (Suseongmot)' },
         desc: {
           ko: '수성구에 있는 호수 공원입니다. 둘레 약 2km의 물가 산책로를 천천히 걸을 수 있습니다.',
@@ -31,6 +34,8 @@ window.REGIONS = [
         },
       },
       {
+        img: 'assets/places/kimgwangseok.jpg',
+        map: { kakao: '김광석다시그리기길', google: '김광석다시그리기길 대구' },
         name: { ko: '김광석 다시그리기길', en: 'Kim Gwangseok Street', zh: '金光石街', th: 'ถนนคิมกวางซอก (Kim Gwangseok-gil)', vi: 'Phố Kim Kwang-seok (Kim Gwangseok-gil)' },
         desc: {
           ko: '중구 방천시장 옆 약 350m 골목에 가수 김광석의 삶과 노래를 담은 벽화가 이어집니다. 상시 개방, 무료입니다.',
@@ -48,6 +53,8 @@ window.REGIONS = [
         },
       },
       {
+        img: 'assets/places/seomun.jpg',
+        map: { kakao: '대구 서문시장', google: '서문시장 대구' },
         name: { ko: '서문시장', en: 'Seomun Market', zh: '西门市场', th: 'ตลาดซอมุน (Seomun Market)', vi: 'Chợ Seomun (Seomun Market)' },
         desc: {
           ko: '대구를 대표하는 전통시장입니다. 국수와 납작만두 같은 먹거리로 잘 알려져 있습니다.',
@@ -65,6 +72,8 @@ window.REGIONS = [
         },
       },
       {
+        img: 'assets/places/gatbawi.jpg',
+        map: { kakao: '팔공산 갓바위', google: '팔공산 갓바위' },
         name: { ko: '팔공산 갓바위', en: 'Gatbawi, Palgongsan', zh: '八公山冠岩', th: 'พระพุทธรูปหินกัตบาวี ภูเขาพัลกงซัน (Gatbawi, Palgongsan)', vi: 'Tượng Phật đá Gatbawi, núi Palgong (Palgongsan)' },
         desc: {
           ko: '팔공산 관봉에 있는 석조여래좌상입니다. 돌계단 약 1,365개를 올라야 해서 회복 중에는 권하지 않습니다.',
@@ -154,7 +163,8 @@ window.REGION_LABELS = {
     places: '{r} 가 볼 만한 곳',
     placesIntro: '도시철도로 갈 수 있는 곳 위주로 골랐습니다. 운영 시간은 방문 전에 확인하세요.',
     caution: '수술이나 시술 뒤의 외출, 산행, 사우나, 음주처럼 몸에 무리가 갈 수 있는 활동은 반드시 담당 의사와 먼저 상의하세요.',
-    klook: 'Klook 관광 안내 준비 중',
+    map: '지도 보기',
+    credit: '사진: 대구광역시(daegu.go.kr), 공공누리 제1유형(출처표시)',
     route: '{r}까지 오는 길',
     routeTip: '오는 길을 정리해 두었어요',
     routeIntro: '요금과 시간표는 자주 바뀌므로 출발 전에 공식 사이트에서 다시 확인하세요.',
@@ -163,7 +173,8 @@ window.REGION_LABELS = {
     places: 'Places to visit in {r}',
     placesIntro: 'Most of these can be reached by metro. Please check opening hours before you go.',
     caution: 'Please consult your doctor before strenuous activity after surgery or a procedure, including hiking, saunas and drinking alcohol.',
-    klook: 'Klook tours: coming soon',
+    map: 'Open map',
+    credit: 'Photos: Daegu Metropolitan City (daegu.go.kr), KOGL Type 1',
     route: 'Getting to {r}',
     routeTip: 'Here is how to get here',
     routeIntro: 'Fares and timetables change often, so please check the official websites before you travel.',
@@ -172,7 +183,8 @@ window.REGION_LABELS = {
     places: '{r}值得一去的地方',
     placesIntro: '以下地点大多可以乘地铁前往。出发前请确认开放时间。',
     caution: '手术或治疗后，外出、登山、桑拿、饮酒等可能加重身体负担的活动，请务必事先咨询主治医生。',
-    klook: 'Klook 观光信息（准备中）',
+    map: '查看地图',
+    credit: '图片：大邱广域市（daegu.go.kr），韩国公共著作物自由利用许可第1类',
     route: '如何前往{r}',
     routeTip: '为您整理了交通方式',
     routeIntro: '票价和时刻表经常变动，出发前请在官方网站再次确认。',
@@ -181,7 +193,8 @@ window.REGION_LABELS = {
     places: 'สถานที่น่าไปใน{r}',
     placesIntro: 'ส่วนใหญ่เดินทางด้วยรถไฟฟ้าใต้ดินได้ โปรดตรวจสอบเวลาเปิดปิดก่อนไป',
     caution: 'หลังผ่าตัดหรือทำหัตถการ กิจกรรมที่ใช้แรงมาก เช่น การเดินขึ้นเขา การเข้าซาวน่า หรือการดื่มแอลกอฮอล์ ควรปรึกษาแพทย์ผู้รักษาก่อนทุกครั้ง',
-    klook: 'ข้อมูลทัวร์ Klook (กำลังเตรียม)',
+    map: 'ดูแผนที่',
+    credit: 'ภาพ: นครแทกู (daegu.go.kr), KOGL Type 1',
     route: 'การเดินทางไป{r}',
     routeTip: 'สรุปวิธีเดินทางไว้ให้แล้ว',
     routeIntro: 'ค่าโดยสารและตารางเวลาเปลี่ยนแปลงบ่อย โปรดตรวจสอบกับเว็บไซต์ทางการอีกครั้งก่อนออกเดินทาง',
@@ -190,7 +203,8 @@ window.REGION_LABELS = {
     places: 'Địa điểm nên ghé ở {r}',
     placesIntro: 'Phần lớn các nơi dưới đây có thể đi bằng tàu điện ngầm. Vui lòng kiểm tra giờ mở cửa trước khi đi.',
     caution: 'Sau phẫu thuật hoặc thủ thuật, hãy hỏi ý kiến bác sĩ điều trị trước khi làm các hoạt động gắng sức như leo núi, xông hơi hay uống rượu bia.',
-    klook: 'Thông tin tour Klook (đang chuẩn bị)',
+    map: 'Xem bản đồ',
+    credit: 'Ảnh: Thành phố Daegu (daegu.go.kr), KOGL loại 1',
     route: 'Cách đến {r}',
     routeTip: 'Chúng tôi đã tóm tắt cách đi cho bạn',
     routeIntro: 'Giá vé và lịch chạy thay đổi thường xuyên, vui lòng kiểm tra lại trên trang web chính thức trước khi đi.',

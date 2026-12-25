@@ -24,6 +24,9 @@ if (document.title.includes('|')) document.title = document.title.replace(/\|[^|
 // 올해 연도 자동 표시
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
+// 날짜가 지나면 사라지는 알림 (data-until)
+document.querySelectorAll('[data-until]').forEach((el) => { if (Date.now() >= Date.parse(el.dataset.until)) el.remove(); });
+
 // 모바일 메뉴
 const navToggle = document.getElementById('navToggle');
 const nav = document.getElementById('nav');
@@ -53,12 +56,23 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const ICON_TRAIN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 21l1.5-4M15 21l-1.5-4"/></svg>';
 const ICON_ALERT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
 
-function placeCard(p, short) {
+const ICON_PIN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const regionLabels = () => (window.REGION_LABELS && window.REGION_LABELS[LANG]) || {};
+// 지도: 한국어 쪽은 카카오맵, 다른 언어는 구글 지도
+const mapUrl = (q) => (LANG === 'ko' ? 'https://map.kakao.com/link/search/' + encodeURIComponent(q.kakao)
+  : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q.google));
+
+// href를 주면(첫 화면) 칸 전체가 그 주소로 가는 단추가 됩니다
+function placeCard(p, short, href) {
+  const name = esc(pick(p.name));
   const meta = p.warn
     ? `<p class="place-meta warn">${ICON_ALERT}<span>${esc(pick(p.meta))}</span></p>`
     : `<p class="place-meta">${ICON_TRAIN}<span>${esc(pick(p.meta))}</span></p>`;
   const tip = (!short && p.tip) ? `<div class="guide-say"><img class="guide-img" data-guide="${esc(p.tip.pose || 'point')}" alt="" hidden><p class="bubble">${esc(pick(p.tip.text))}</p></div>` : '';
-  return `<article class="card place"><h3>${esc(pick(p.name))}</h3>${short ? '' : `<p>${esc(pick(p.desc))}</p>`}${meta}${tip}</article>`;
+  const photo = p.img ? `<img class="ph" src="${SITE_ROOT}${esc(p.img)}" alt="${name}" width="640" height="427" loading="lazy">` : '';
+  const map = (!short && p.map) ? `<a class="map-link" href="${mapUrl(p.map)}" target="_blank" rel="noopener" aria-label="${name}: ${esc(regionLabels().map || '')}">${ICON_PIN}<span>${esc(regionLabels().map || '')}</span></a>` : '';
+  const title = href ? `<a class="place-link" href="${esc(href)}">${name}</a>` : name;
+  return `<article class="card place${photo ? ' has-ph' : ''}">${photo}<div class="place-body"><h3>${title}</h3>${short ? '' : `<p>${esc(pick(p.desc))}</p>`}${meta}${map}${tip}</div></article>`;
 }
 
 // 캐릭터 그림: 파일이 있으면 보이고, 없으면 숨긴 채로 둡니다
@@ -74,14 +88,15 @@ function loadGuideImages() {
 
 function renderRegions() {
   if (!window.REGIONS) return;
-  const L = (window.REGION_LABELS && window.REGION_LABELS[LANG]) || {};
+  const L = regionLabels();
+  const credit = L.credit ? `<p class="credit">${esc(L.credit)}</p>` : '';
   const fill = (tpl, r) => String(tpl || '').replace('{r}', pick(r.name));
 
   // 홈 미리보기
   document.querySelectorAll('[data-region-preview]').forEach((box) => {
     const tabs = REGIONS.map((r, i) => `<a class="chip${i === 0 ? ' on' : ''}" href="travel.html#${r.id}">${esc(pick(r.name))}</a>`).join('');
     const r0 = REGIONS[0];
-    box.innerHTML = `<div class="chips">${tabs}</div><div class="grid g4">${r0.places.map((p) => placeCard(p, true)).join('')}</div>`;
+    box.innerHTML = `<div class="chips">${tabs}</div><div class="grid g4 place-grid">${r0.places.map((p) => placeCard(p, true, `travel.html#${r0.id}`)).join('')}</div>${credit}`;
   });
 
   // 관광지 안내 페이지
@@ -94,8 +109,8 @@ function renderRegions() {
       <h2>${esc(fill(L.places, r))}</h2>
       <p class="sec-desc">${esc(L.placesIntro || '')}</p>
       <div class="grid g2">${r.places.map((p) => placeCard(p, false)).join('')}</div>
+      ${credit}
       <p class="caution">${ICON_ALERT}<span>${esc(L.caution || '')}</span></p>
-      <div class="btn-row"><span class="btn btn-off" role="button" aria-disabled="true">${esc(L.klook || '')}</span></div>
       <h3 class="sub-h" id="${r.id}-route">${esc(fill(L.route, r))}</h3>
       <p class="sec-desc">${esc(L.routeIntro || '')}</p>
       ${L.routeTip ? `<div class="guide-say"><img class="guide-img" data-guide="map" alt="" hidden><p class="bubble">${esc(L.routeTip)}</p></div>` : ''}
@@ -132,6 +147,20 @@ function setupForm(f) {
   const kind = f.dataset.kind || 'contact';
   const note = f.querySelector('.form-note');
   const btn = f.querySelector('button[type=submit]');
+  // 건강 정보(민감정보) 동의: 진료 상담·병원 통역 신청(data-health)을 고른 때만 보이고 따로 받습니다
+  const healthBox = f.querySelector('[data-health-consent]');
+  const typeSel = f.querySelector('select[name=type]');
+  const syncHealth = () => {
+    if (!healthBox || !typeSel) return;
+    const opt = typeSel.options[typeSel.selectedIndex];
+    const need = !!(opt && opt.hasAttribute('data-health'));
+    healthBox.hidden = !need;
+    healthBox.querySelectorAll('input').forEach((i) => { i.disabled = !need; if (!need) i.checked = false; });
+  };
+  if (typeSel) typeSel.addEventListener('change', syncHealth);
+  f.addEventListener('reset', () => setTimeout(syncHealth, 0));
+  window.addEventListener('pageshow', syncHealth);
+  syncHealth();
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!f.checkValidity()) {
@@ -142,8 +171,9 @@ function setupForm(f) {
     const d = new FormData(f);
     if (d.get('website')) return; // 함정 칸에 글이 있으면 자동 프로그램으로 보고 조용히 무시
     const data = { kind, lang: LANG, page: location.pathname };
-    d.forEach((v, k) => { if (k !== 'website' && k !== 'consent') data[k] = String(v).trim(); });
+    d.forEach((v, k) => { if (!['website', 'consent', 'health'].includes(k)) data[k] = String(v).trim(); });
     data.consent = d.get('consent') ? 'Y' : 'N';
+    if (d.get('health')) data.message = '[건강 정보 처리 동의: 예]\n' + (data.message || '');
     if (!FORM_ENDPOINT) {
       const title = kind === 'partner' ? `[협력 업체 등록 ${LANG.toUpperCase()}] ${data.field} - ${data.org}`
         : `[홈페이지 문의 ${LANG.toUpperCase()}] ${data.type} - ${data.name}`;

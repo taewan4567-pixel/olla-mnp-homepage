@@ -273,4 +273,109 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .chat-btn.kakao { background: #fee500; color: #191919; }
 @media (max-width: 767px) { .chat-btn { padding: 0; width: 48px; } .chat-btn span { display: none; } }
 
-@media (max-width: 767px) { .trust { padding-right: 64px; } }
+/* ===== 2026-12-25 고침: 병원 통역 칸, 대표 칸, 관광지 사진·지도, 아래 막대 ===== */
+/* 병원 통역 칸 (첫 화면 문 두 개 아래) */
+.interp { max-width: 720px; margin: 16px auto 0; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); text-align: left; }
+.interp h2 { font-size: 19px; line-height: 1.35; }
+.interp > p { margin-top: 6px; font-size: 15px; color: var(--sub); }
+.fee { margin: 14px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.fee div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 14px; font-size: 16px; }
+.fee div + div { border-top: 1px solid var(--line); }
+.fee dt { color: var(--sub); }
+.fee dd { margin: 0; font-weight: 800; white-space: nowrap; }
+.interp .btn { width: 100%; margin-top: 14px; }
+
+/* 대표 칸 */
+.who { display: flex; gap: 16px; align-items: center; margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.who img { width: 88px; height: 88px; border-radius: 8px; object-fit: cover; flex: none; }
+.who b { display: block; font-size: 17px; }
+.who p { margin-top: 4px; font-size: 15px; color: var(--sub); }
+
+/* 어디에 살고 계신가요 (치료 안내) */
+.paths { display: grid; gap: 16px; margin-top: 24px; }
+.path { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px; scroll-margin-top: 80px; }
+.path h3 { font-size: 20px; line-height: 1.35; }
+.path > p { margin-top: 8px; color: var(--sub); }
+.path > .law { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); color: var(--ink); font-size: 15px; }
+.path ul { display: grid; gap: 8px; margin-top: 16px; }
+.path li { position: relative; padding-left: 16px; font-size: 15px; color: var(--sub); }
+.path li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.path .btn { width: 100%; margin-top: 20px; }
+@media (min-width: 1024px) { .paths { grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; } }
+
+/* 공식 사이트 접기 */
+.check-self { margin-top: 32px; font-size: 16px; color: var(--ink); font-weight: 600; }
+.more-links { margin-top: 24px; }
+.more-links > summary { min-height: 48px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 700; line-height: 1.5; cursor: pointer; }
+.more-links > summary:hover { border-color: var(--accent); }
+.more-links .link-groups { margin-top: 24px; }
+
+/* 건강 정보 동의 (따로) */
+.health-consent { display: grid; gap: 12px; }
+.health-consent[hidden] { display: none; }
+
+/* 협력 신청 칸 위 여백, 번호가 두 줄로 쪼개지지 않게 */
+#partner .sec-desc + * { margin-top: 24px; }
+.nb { white-space: nowrap; }
+
+/* 약관·개인정보 글: 조항 번호와 점이 보이게 */
+.legal ol { list-style: decimal; }
+.legal ul { list-style: disc; }
+.legal .toc { padding-left: 40px; }
+
+/* 관광지 사진과 지도 */
+.place { position: relative; }
+.place.has-ph { padding: 0; overflow: hidden; }
+.place .ph { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.place-body { display: flex; flex: 1; flex-direction: column; padding: 14px 16px 16px; }
+.place-body > .place-meta { margin-top: 8px !important; }
+.place-link::after { content: ""; position: absolute; inset: 0; }
+.place:hover .place-link { color: var(--accent); }
+.map-link { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; color: var(--accent); font-size: 15px; font-weight: 700; }
+.map-link:hover { text-decoration: underline; }
+.credit { margin-top: 12px; font-size: 13px; color: var(--sub); }
+
+@media (max-width: 767px) {
+  .hero { padding: 18px 0 28px; }
+  .brand { margin-top: 10px; font-size: 40px; }
+  .brand-en { margin-top: 2px; font-size: 16px; }
+  .lead { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+  .door-char { height: 60px; }
+  .choices { margin-top: 16px; gap: 10px; }
+  .choice { min-height: 64px; }
+  .interp { margin-top: 12px; padding: 14px 16px 16px; }
+  .interp > p { line-height: 1.5; }
+  .interp .fee { margin-top: 10px; }
+  .interp .fee div { padding: 8px 14px; }
+  .interp .btn { margin-top: 10px; }
+  .path { padding: 20px 16px; }
+  .place-grid.g4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .place-grid .place-body { padding: 12px; }
+  .place-grid .place h3 { font-size: 16px; }
+  .place-grid .place-meta { font-size: 13px !important; gap: 6px !important; }
+  /* 상담 단추: 화면 맨 아래 막대 하나로 */
+  .site-footer { padding-bottom: 88px; }
+  .chat-float { left: 0; right: 0; bottom: 0; flex-direction: row; gap: 0; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0); }
+  .chat-btn { flex: 1; width: auto; min-width: 0; height: 56px; border-radius: 0; box-shadow: none; padding: 0 8px; font-size: 15px; line-height: 1.2; text-align: center; }
+  .chat-btn span { display: inline; }
+  .chat-btn.whatsapp, .chat-btn.kakao, .chat-btn.ask { background: #fff; color: var(--ink); }
+  .chat-btn + .chat-btn { border-left: 1px solid var(--line); }
+  .chat-btn.whatsapp svg { color: #1faa53; }
+  .chat-btn.kakao svg { color: #3c1e1e; }
+  .chat-btn.ask { color: var(--accent); }
+}
+@media (min-width: 768px) {
+  .chat-btn.ask { display: none; }
+  .interp { padding: 24px; }
+}
+
+/* 약관·개인정보 표: 휴대폰에서는 한 줄을 카드 하나로 */
+@media (max-width: 720px) {
+  .legal table.stack, .legal table.stack tbody, .legal table.stack tr, .legal table.stack td { display: block; width: 100%; }
+  .legal table.stack { margin: 12px 0 20px; font-size: 15px; }
+  .legal table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal table.stack tr { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .legal table.stack td { padding: 6px 0 0; border: 0; }
+  .legal table.stack td:first-child { padding: 0; color: var(--ink); font-weight: 700; }
+  .legal table.stack td:not(:first-child)::before { content: attr(data-l); display: block; color: var(--sub); font-size: 13px; }
+}
