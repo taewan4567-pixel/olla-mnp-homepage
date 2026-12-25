@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sightseeing Guide | Olla Guide</title>
-  <meta name="description" content="Places to visit, how to get there and tips on choosing accommodation, for international patients and families staying in Daegu.">
+  <meta name="description" content="Places to visit, how to get there, where to eat and where to stay, for international patients and families staying in Daegu.">
   <meta property="og:title" content="Sightseeing Guide | Olla Guide">
-  <meta property="og:description" content="Places to visit, how to get there and tips on choosing accommodation, for international patients and families staying in Daegu.">
+  <meta property="og:description" content="Places to visit, how to get there, where to eat and where to stay, for international patients and families staying in Daegu.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ollamnpsolution.com/en/travel.html">
   <meta property="og:image" content="https://ollamnpsolution.com/assets/og.jpg">
@@ -23,7 +23,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ollamnpsolution.com/travel.html">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=20261226a">
+  <link rel="stylesheet" href="../css/style.css?v=20261226b">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -45,12 +45,17 @@
   </div>
 </header>
 <main id="main">
-  <section class="page-hero"><div class="container">
-    <span class="kicker">Sightseeing Guide</span>
+  <section class="page-hero has-ph"><div class="container">
+    <div class="ph-text">
     <h1>Sightseeing Guide</h1>
     <p class="lead">Places worth visiting by region, for patients and companions during their stay. Please plan around your treatment schedule and take it easy.</p>
-    <p class="travel-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>This is travel information and is separate from our medical services.</span></p>
-    <div class="chips" role="tablist" aria-label="Choose a region" data-region-tabs></div>
+    <p class="travel-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>This page is travel information and is separate from medical services.</span></p>
+    </div>
+    <img class="hero-ph" src="../assets/photos/daegu-view.webp" alt="View over the city of Daegu" width="1200" height="800" fetchpriority="high">
+    <div class="chip-bar">
+      <div class="chips" role="tablist" aria-label="Choose a region" data-region-tabs></div>
+      <nav class="chips" aria-label="On this page"><a class="chip" href="#daegu-route">Getting here</a><a class="chip" href="#eat">Where to eat</a><a class="chip" href="#stay">Where to stay</a><a class="chip" href="#emergency">Emergency numbers</a></nav>
+    </div>
   </div></section>
 
   <section class="sec" id="places"><div class="container">
@@ -58,21 +63,61 @@
     <noscript><p>Please turn on JavaScript in your browser to see the list of places.</p></noscript>
   </div></section>
 
-  <section class="sec alt" id="stay"><div class="container">
-    <h2>Choosing where to stay</h2>
-    <p class="sec-desc">The Olla M&amp;P Solution office is in Mir Medi Tower, Suseong-gu, Daegu. The nearest metro station is Suseong Market (Line 3). Check where your hospital is before choosing a room.</p>
+  <section class="sec alt" id="eat"><div class="container">
+    <h2>Where to eat in Daegu</h2>
+    <p class="sec-desc">Six dishes Daegu is known for. For restaurants chosen by the city, see the guidebook below.</p>
+    <div class="grid food-grid">
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-gukbap.webp" alt="Ttarogukbap" width="680" height="454" loading="lazy"><div class="card-body"><h3>Ttarogukbap<span class="ko" lang="ko">따로국밥</span></h3><p>Spicy beef soup with the rice served separately</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-guksu.webp" alt="Nureun guksu" width="680" height="454" loading="lazy"><div class="card-body"><h3>Nureun guksu<span class="ko" lang="ko">누른국수</span></h3><p>Thin knife-cut noodles in anchovy broth</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-mandu.webp" alt="Napjak mandu" width="680" height="453" loading="lazy"><div class="card-body"><h3>Napjak mandu<span class="ko" lang="ko">납작만두</span></h3><p>Flat pan-fried dumplings with very little filling, eaten with soy sauce</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-jjimgalbi.webp" alt="Dongin-dong jjimgalbi" width="680" height="454" loading="lazy"><div class="card-body"><h3>Dongin-dong jjimgalbi<span class="ko" lang="ko">동인동 찜갈비</span></h3><p>Beef short ribs braised with chili powder and garlic</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-makchang.webp" alt="Makchang gui" width="680" height="454" loading="lazy"><div class="card-body"><h3>Makchang gui<span class="ko" lang="ko">막창구이</span></h3><p>Grilled beef or pork offal (makchang) with a soybean paste dip</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-udon.webp" alt="Yaki udon" width="680" height="454" loading="lazy"><div class="card-body"><h3>Yaki udon<span class="ko" lang="ko">야끼우동</span></h3><p>Spicy noodles stir-fried with seafood and vegetables</p></div></article>
+    </div>
+    <p class="credit">Photos: Daegu Metropolitan City (daegu.go.kr), KOGL Type&nbsp;1</p>
+    <p class="caution"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>After surgery or a procedure, ask your doctor first whether you can have alcohol, raw food or spicy food.</span></p>
+    <div class="card book">
+      <h3>Daegu’s restaurant guidebook, “Another Day in Daegu”</h3>
+      <p>The city lists 110 restaurants chosen after expert review, with recommended dishes, opening hours and addresses. Vietnamese and Thai restaurants are included.</p>
+      <div class="btn-row"><a class="btn" href="https://daegufood.go.kr/data/2026_daegufood_ebook_eng.pdf" hreflang="en" target="_blank" rel="noopener">Open the English guidebook (PDF, 25MB)</a></div>
+      <div class="book-more"><span>The guidebook in other languages</span><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_kor.pdf" hreflang="ko" lang="ko" target="_blank" rel="noopener">한국어</a><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_chi.pdf" hreflang="zh-Hans" lang="zh-Hans" target="_blank" rel="noopener">中文</a><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_jap.pdf" hreflang="ja" lang="ja" target="_blank" rel="noopener">日本語</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="stay"><div class="container">
+    <div class="split text-first">
+      <div>
+        <h2>Choosing where to stay</h2>
+        <p class="sec-desc">The Olla M&amp;P Solution office is in Mir Medi Tower, Suseong-gu, Daegu. The nearest metro station is Suseong Market (Line 3). Check where your hospital is before choosing a room.</p>
+      </div>
+      <img class="split-ph" src="../assets/photos/hotel-room.webp" alt="A hotel room with a bed and a desk" width="1000" height="667" loading="lazy">
+    </div>
     <div class="grid g2">
       <div class="card"><h3>Close to the hospital</h3><p>If you visit the hospital every day or have early appointments, choose a place within walking distance or a short taxi ride.</p></div>
       <div class="card"><h3>A building with an elevator</h3><p>Stairs can be hard after surgery or a procedure. Check that there is an elevator in advance.</p></div>
       <div class="card"><h3>A quiet room</h3><p>While recovering, a quiet room away from main roads and nightlife areas makes it easier to rest.</p></div>
       <div class="card"><h3>Travelling with a companion</h3><p>Consider a twin room or a place with a small kitchen.</p></div>
     </div>
+    <div class="grid g2 find-stay">
+      <div class="card">
+        <h3>“The Good Night”, the city’s recommended stays</h3>
+        <p>Places to stay recommended by Daegu Metropolitan City. You can also look up hotels with accessible rooms.</p>
+        <div class="btn-row"><a class="btn btn-line" href="https://thegoodnight.daegu.go.kr/en/" hreflang="en" target="_blank" rel="noopener">Open in English</a><a class="text-link" href="https://thegoodnight.daegu.go.kr/kr/" hreflang="ko" target="_blank" rel="noopener">한국어</a></div>
+      </div>
+      <div class="card">
+        <span class="ad-tag">Ad</span>
+        <h3>Find a place to stay in Daegu on Agoda</h3>
+        <p>If you book through this button, we receive a commission from Agoda. Bookings and cancellations are handled by Agoda.</p>
+        <div class="btn-row"><a class="btn btn-line" href="https://www.kqzyfj.com/click-101928729-17364407?sid=travel-en&amp;url=https%3A%2F%2Fwww.agoda.com%2Fcity%2Fdaegu-kr.html" target="_blank" rel="sponsored noopener">Search on Agoda</a></div>
+      </div>
+    </div>
+    <p class="biz-line">Do you run a hotel, restaurant or transport company in Daegu? <a class="text-link" href="partners.html#biz">How to apply</a></p>
   </div></section>
 
-  <section class="sec" id="emergency"><div class="container">
+  <section class="sec alt" id="emergency"><div class="container">
     <h2>Emergency numbers</h2>
     <p class="sec-desc">If you have an emergency while in Korea, call 119 first.</p>
-    <ul class="hotlines"><li><strong>119</strong><span>Ambulance and fire (24 hours)</span></li><li><strong>1339</strong><span>KDCA call center (infectious disease, quarantine)</span></li><li><strong>1330</strong><span>Korea Travel Hotline (24 hours, from abroad +82-2-1330)</span></li><li><strong>1345</strong><span>Immigration Contact Center (20 languages)</span></li></ul>
+    <ul class="hotlines"><li><strong>119</strong><span>Ambulance and fire (24 hours)</span></li><li><strong>1339</strong><span>KDCA call center (infectious disease, quarantine)</span></li><li><strong>1330</strong><span>Korea Travel Hotline (24 hours, from abroad <span class="nb">+82-2-1330</span>)</span></li><li><strong>1345</strong><span>Immigration Contact Center (20 languages)</span></li></ul>
     <div class="btn-row"><a class="btn btn-line" href="medical.html#official">More official resources</a></div>
   </div></section>
 </main>
@@ -86,13 +131,15 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <p class="footer-brand"><span data-brand>Olla Guide</span> · Olla M&amp;P Solution (올라M&amp;P솔루션)</p>
+      <p class="footer-brand"><span data-brand>Olla Guide</span> · Olla M&amp;P Solution (<span class="nb">올라M&amp;P솔루션</span>)</p>
       <p class="footer-legal">Company: Olla M&amp;P Solution | CEO: Lim Taewan | Business registration no. <span class="nb">843-32-01668</span><br>
-        Foreign patient facilitator registration no. A-2026-03-02-06726 (Daegu Metropolitan City, valid 2026.03.04~2029.03.03)<br>
+        Foreign patient facilitator registration no. <span class="nb">A-2026-03-02-06726</span> (Daegu Metropolitan City, valid 2026.03.04~2029.03.03)<br>
         Address: Room 1301, 13F, Mir Medi Tower, 414 Myeongdeok-ro, Suseong-gu, Daegu, Korea<br>
-        WhatsApp and mobile: +82 10-3294-8988 | In Korea only: 1844-0625 (weekdays 09:00-18:00 KST) | Email: ollamnpsolution@gmail.com</p>
+        WhatsApp and mobile: <span class="nb">+82 10-3294-8988</span> | In Korea only: 1844-0625 (weekdays <span class="nb">09:00-18:00</span> KST) | Email: ollamnpsolution@gmail.com</p>
+      <p class="footer-photo">Photos of clinics and hotel rooms are stock images. They do not show our company or any particular hospital or hotel.</p>
     </div>
     <div class="footer-links">
+      <a href="partners.html">Work with us</a>
       <a href="privacy.html">Privacy notice (English summary)</a>
       <a href="../privacy.html">Privacy Policy (Korean)<span data-until="2027-01-04T00:00:00+09:00"> (changes on Jan 4, 2027)</span></a>
       <a href="../terms.html">Terms of Use (Korean)<span data-until="2027-01-25T00:00:00+09:00"> (changes on Jan 25, 2027)</span></a>
@@ -101,7 +148,7 @@
   </div>
   <p class="copyright">&copy; <span data-year>2026</span> Olla M&amp;P Solution. All rights reserved.</p>
 </footer>
-<script src="../js/regions.js?v=20261226a"></script>
-<script src="../js/main.js?v=20261226a"></script>
+<script src="../js/regions.js?v=20261226b"></script>
+<script src="../js/main.js?v=20261226b"></script>
 </body>
 </html>

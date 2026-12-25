@@ -141,7 +141,7 @@ loadGuideImages();
 const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyZvO0Yf02Lphm2ACTj4S3ffEk8sv9H2GWYPWQ7bsaKE2g7BijWDOYnG0TSGqYBvQYk/exec';
 const FORM_MAIL = 'ollamnpsolution@gmail.com';
 const FIELD_KO = { name: '이름', country: '국가', email: '이메일', phone: '연락처', type: '문의 유형', message: '문의 내용',
-  org: '기관·업체명', field: '분야', person: '담당자', langs: '가능한 언어', intro: '소개' };
+  org: '이름 또는 업체명', field: '분야', person: '담당자', langs: '가능한 언어', intro: '소개' };
 function setupForm(f) {
   if (!f) return;
   const kind = f.dataset.kind || 'contact';
@@ -161,6 +161,22 @@ function setupForm(f) {
   f.addEventListener('reset', () => setTimeout(syncHealth, 0));
   window.addEventListener('pageshow', syncHealth);
   syncHealth();
+  // 함께 일할 분 양식: 병원 통역사는 혼자 일하므로 담당자 칸을 숨기고, 「신청하기」 단추는 분야를 미리 골라 둡니다
+  const fieldSel = f.querySelector('select[name=field]');
+  const personBox = f.querySelector('[data-person]');
+  const syncPerson = () => {
+    if (!fieldSel || !personBox) return;
+    const solo = fieldSel.value === '병원 통역사';
+    personBox.hidden = solo;
+    personBox.querySelector('input').disabled = solo;
+  };
+  if (fieldSel) {
+    fieldSel.addEventListener('change', syncPerson);
+    document.querySelectorAll('[data-field]').forEach((a) => a.addEventListener('click', () => { fieldSel.value = a.dataset.field; syncPerson(); }));
+  }
+  f.addEventListener('reset', () => setTimeout(syncPerson, 0));
+  window.addEventListener('pageshow', syncPerson);
+  syncPerson();
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!f.checkValidity()) {
@@ -173,9 +189,10 @@ function setupForm(f) {
     const data = { kind, lang: LANG, page: location.pathname };
     d.forEach((v, k) => { if (!['website', 'consent', 'health'].includes(k)) data[k] = String(v).trim(); });
     data.consent = d.get('consent') ? 'Y' : 'N';
+    if (kind === 'partner' && !data.person) data.person = data.org;
     if (d.get('health')) data.message = '[건강 정보 처리 동의: 예]\n' + (data.message || '');
     if (!FORM_ENDPOINT) {
-      const title = kind === 'partner' ? `[협력 업체 등록 ${LANG.toUpperCase()}] ${data.field} - ${data.org}`
+      const title = kind === 'partner' ? `[함께 일할 분 ${LANG.toUpperCase()}] ${data.field} - ${data.org}`
         : `[홈페이지 문의 ${LANG.toUpperCase()}] ${data.type} - ${data.name}`;
       const body = Object.keys(data).filter((k) => FIELD_KO[k]).map((k) => `${FIELD_KO[k]}: ${data[k]}`).join('\n') + `\n언어: ${LANG}`;
       window.location.href = `mailto:${FORM_MAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;

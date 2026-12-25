@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>旅游景点指南 | Olla Guide</title>
-  <meta name="description" content="为在大邱就医的外国患者及家属介绍旅游景点、交通方式和选择住宿的方法。">
+  <meta name="description" content="为在大邱就医的外国患者及家属介绍旅游景点、交通方式、美食和住宿。">
   <meta property="og:title" content="旅游景点指南 | Olla Guide">
-  <meta property="og:description" content="为在大邱就医的外国患者及家属介绍旅游景点、交通方式和选择住宿的方法。">
+  <meta property="og:description" content="为在大邱就医的外国患者及家属介绍旅游景点、交通方式、美食和住宿。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ollamnpsolution.com/zh/travel.html">
   <meta property="og:image" content="https://ollamnpsolution.com/assets/og.jpg">
@@ -23,7 +23,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ollamnpsolution.com/travel.html">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=20261226a">
+  <link rel="stylesheet" href="../css/style.css?v=20261226b">
 </head>
 <body>
 <a class="sr-only" href="#main">跳到正文</a>
@@ -45,12 +45,17 @@
   </div>
 </header>
 <main id="main">
-  <section class="page-hero"><div class="container">
-    <span class="kicker">旅游景点指南</span>
+  <section class="page-hero has-ph"><div class="container">
+    <div class="ph-text">
     <h1>旅游景点指南</h1>
     <p class="lead">按地区整理了患者和陪同家属停留期间值得一去的地方。请配合诊疗日程，量力而行。</p>
     <p class="travel-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>本页面为旅行信息，与医疗服务无关。</span></p>
-    <div class="chips" role="tablist" aria-label="选择地区" data-region-tabs></div>
+    </div>
+    <img class="hero-ph" src="../assets/photos/daegu-view.webp" alt="大邱市区全景" width="1200" height="800" fetchpriority="high">
+    <div class="chip-bar">
+      <div class="chips" role="tablist" aria-label="选择地区" data-region-tabs></div>
+      <nav class="chips" aria-label="本页导航"><a class="chip" href="#daegu-route">交通</a><a class="chip" href="#eat">美食</a><a class="chip" href="#stay">住宿</a><a class="chip" href="#emergency">紧急电话</a></nav>
+    </div>
   </div></section>
 
   <section class="sec" id="places"><div class="container">
@@ -58,21 +63,61 @@
     <noscript><p>请在浏览器中开启 JavaScript 以查看景点列表。</p></noscript>
   </div></section>
 
-  <section class="sec alt" id="stay"><div class="container">
-    <h2>如何选择住宿</h2>
-    <p class="sec-desc">Olla M&amp;P Solution 办公室位于大邱寿城区 Mir Medi Tower，最近的地铁站是3号线寿城市场站。请先确认就诊医院的位置，再决定住宿。</p>
+  <section class="sec alt" id="eat"><div class="container">
+    <h2>大邱美食</h2>
+    <p class="sec-desc">以下是大邱的六种代表美食。想找餐厅，请查看下面的餐厅指南。</p>
+    <div class="grid food-grid">
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-gukbap.webp" alt="分式汤饭" width="680" height="454" loading="lazy"><div class="card-body"><h3>分式汤饭<span class="ko" lang="ko">따로국밥</span></h3><p>汤和米饭分开上的香辣牛肉汤</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-guksu.webp" alt="黄面条" width="680" height="454" loading="lazy"><div class="card-body"><h3>黄面条<span class="ko" lang="ko">누른국수</span></h3><p>用浓郁鳀鱼汤煮的薄刀切面</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-mandu.webp" alt="扁饺子" width="680" height="453" loading="lazy"><div class="card-body"><h3>扁饺子<span class="ko" lang="ko">납작만두</span></h3><p>馅料很少、煎得薄薄的饺子，配酱油调料吃</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-jjimgalbi.webp" alt="东仁洞炖排骨" width="680" height="454" loading="lazy"><div class="card-body"><h3>东仁洞炖排骨<span class="ko" lang="ko">동인동 찜갈비</span></h3><p>用辣椒粉和蒜蓉炖煮的牛排骨</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-makchang.webp" alt="烤大肠" width="680" height="454" loading="lazy"><div class="card-body"><h3>烤大肠<span class="ko" lang="ko">막창구이</span></h3><p>烤牛皱胃或猪大肠，蘸特制大酱吃</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-udon.webp" alt="炒乌冬面" width="680" height="454" loading="lazy"><div class="card-body"><h3>炒乌冬面<span class="ko" lang="ko">야끼우동</span></h3><p>加入海鲜和蔬菜、用大火翻炒的辣味面</p></div></article>
+    </div>
+    <p class="credit">图片：大邱广域市（daegu.go.kr），韩国公共著作物自由利用许可第1类</p>
+    <p class="caution"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>手术或治疗后，能否饮酒、吃生食或辛辣食物，请先咨询主治医生。</span></p>
+    <div class="card book">
+      <h3>大邱市餐厅指南《今日，也在大邱》</h3>
+      <p>收录了大邱市经专家评审选出的110家餐厅，附推荐菜品、营业时间和位置，也包括越南和泰国餐厅。</p>
+      <div class="btn-row"><a class="btn" href="https://daegufood.go.kr/data/2026_daegufood_ebook_chi.pdf" hreflang="zh-Hans" target="_blank" rel="noopener">打开中文版（PDF，26MB）</a></div>
+      <div class="book-more"><span>其他语言版本</span><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_kor.pdf" hreflang="ko" lang="ko" target="_blank" rel="noopener">한국어</a><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_eng.pdf" hreflang="en" lang="en" target="_blank" rel="noopener">English</a><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_jap.pdf" hreflang="ja" lang="ja" target="_blank" rel="noopener">日本語</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="stay"><div class="container">
+    <div class="split text-first">
+      <div>
+        <h2>如何选择住宿</h2>
+        <p class="sec-desc">Olla M&amp;P Solution 办公室位于大邱寿城区 Mir Medi Tower，最近的地铁站是3号线寿城市场站。请先确认就诊医院的位置，再决定住宿。</p>
+      </div>
+      <img class="split-ph" src="../assets/photos/hotel-room.webp" alt="有床和书桌的酒店客房" width="1000" height="667" loading="lazy">
+    </div>
     <div class="grid g2">
       <div class="card"><h3>离医院近</h3><p>如需每天往返医院或一早就诊，建议选择步行或乘出租车很快就能到的住宿。</p></div>
       <div class="card"><h3>有电梯的楼</h3><p>手术或治疗后上下楼梯可能比较吃力，请事先确认是否有电梯。</p></div>
       <div class="card"><h3>安静的房间</h3><p>恢复期间，远离大马路和热闹街区的安静房间更利于休息。</p></div>
       <div class="card"><h3>与家属同行时</h3><p>可以考虑双床房，或带简单厨房的住宿。</p></div>
     </div>
+    <div class="grid g2 find-stay">
+      <div class="card">
+        <h3>大邱市推荐住宿“The Good Night”</h3>
+        <p>由大邱市推荐的住宿。还可以单独查找设有无障碍客房的酒店。网站提供韩文和英文。</p>
+        <div class="btn-row"><a class="btn btn-line" href="https://thegoodnight.daegu.go.kr/en/" hreflang="en" target="_blank" rel="noopener">打开英文网站</a><a class="text-link" href="https://thegoodnight.daegu.go.kr/kr/" hreflang="ko" target="_blank" rel="noopener">韩文网站</a></div>
+      </div>
+      <div class="card">
+        <span class="ad-tag">广告</span>
+        <h3>在 Agoda 查找大邱住宿</h3>
+        <p>如果您通过此按钮预订，我们会从 Agoda 获得佣金。预订和取消均由 Agoda 处理。</p>
+        <div class="btn-row"><a class="btn btn-line" href="https://www.anrdoezrs.net/click-101928729-17364407?sid=travel-zh&amp;url=https%3A%2F%2Fwww.agoda.com%2Fzh-cn%2Fcity%2Fdaegu-kr.html" target="_blank" rel="sponsored noopener">前往 Agoda</a></div>
+      </div>
+    </div>
+    <p class="biz-line">您在大邱经营住宿、餐饮或交通业务吗？ <a class="text-link" href="partners.html#biz">查看企业申请说明</a></p>
   </div></section>
 
-  <section class="sec" id="emergency"><div class="container">
+  <section class="sec alt" id="emergency"><div class="container">
     <h2>紧急联系电话</h2>
     <p class="sec-desc">在韩国停留期间如遇紧急情况，请先拨打119。</p>
-    <ul class="hotlines"><li><strong>119</strong><span>急救、消防（24小时）</span></li><li><strong>1339</strong><span>疾病管理厅呼叫中心（传染病、检疫）</span></li><li><strong>1330</strong><span>旅游翻译咨询（24小时，海外拨打 +82-2-1330）</span></li><li><strong>1345</strong><span>外国人综合咨询中心（出入境、停留，20种语言）</span></li></ul>
+    <ul class="hotlines"><li><strong>119</strong><span>急救、消防（24小时）</span></li><li><strong>1339</strong><span>疾病管理厅呼叫中心（传染病、检疫）</span></li><li><strong>1330</strong><span>旅游翻译咨询（24小时，海外拨打 <span class="nb">+82-2-1330</span>）</span></li><li><strong>1345</strong><span>外国人综合咨询中心（出入境、停留，20种语言）</span></li></ul>
     <div class="btn-row"><a class="btn btn-line" href="medical.html#official">查看更多官方信息</a></div>
   </div></section>
 </main>
@@ -86,13 +131,15 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <p class="footer-brand"><span data-brand>Olla Guide</span> · Olla M&amp;P Solution（올라M&amp;P솔루션）</p>
+      <p class="footer-brand"><span data-brand>Olla Guide</span> · Olla M&amp;P Solution（<span class="nb">올라M&amp;P솔루션</span>）</p>
       <p class="footer-legal">公司名称：Olla M&amp;P Solution | 代表：Lim Taewan | 营业执照号：<span class="nb">843-32-01668</span><br>
-        外国患者招揽机构登记号：A-2026-03-02-06726（大邱广域市，有效期 2026.03.04~2029.03.03）<br>
+        外国患者招揽机构登记号：<span class="nb">A-2026-03-02-06726</span>（大邱广域市，有效期 2026.03.04~2029.03.03）<br>
         地址：韩国大邱广域市寿城区明德路414，Mir Medi Tower 13层1301号<br>
-        电话、WhatsApp：+82 10-3294-8988 | 仅限韩国境内拨打：1844-0625（工作日 09:00-18:00 韩国时间）| 邮箱：ollamnpsolution@gmail.com</p>
+        电话、WhatsApp：<span class="nb">+82 10-3294-8988</span> | 仅限韩国境内拨打：1844-0625（工作日 <span class="nb">09:00-18:00</span> 韩国时间）| 邮箱：ollamnpsolution@gmail.com</p>
+      <p class="footer-photo">医院和客房图片为示意图，并非本公司或任何特定医院、住宿的实景。</p>
     </div>
     <div class="footer-links">
+      <a href="partners.html">诚邀合作</a>
       <a href="../en/privacy.html">隐私政策（英文摘要）</a>
       <a href="../privacy.html">隐私政策（韩文）<span data-until="2027-01-04T00:00:00+09:00">（2027年1月4日起变更）</span></a>
       <a href="../terms.html">使用条款（韩文）<span data-until="2027-01-25T00:00:00+09:00">（2027年1月25日起变更）</span></a>
@@ -101,7 +148,7 @@
   </div>
   <p class="copyright">&copy; <span data-year>2026</span> Olla M&amp;P Solution. All rights reserved.</p>
 </footer>
-<script src="../js/regions.js?v=20261226a"></script>
-<script src="../js/main.js?v=20261226a"></script>
+<script src="../js/regions.js?v=20261226b"></script>
+<script src="../js/main.js?v=20261226b"></script>
 </body>
 </html>

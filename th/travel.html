@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>แนะนำสถานที่ท่องเที่ยว | Olla Guide</title>
-  <meta name="description" content="สถานที่น่าไป วิธีเดินทาง และวิธีเลือกที่พัก สำหรับผู้ป่วยต่างชาติและครอบครัวที่พักอยู่ในแทกู">
+  <meta name="description" content="สถานที่น่าไป วิธีเดินทาง ของกิน และที่พัก สำหรับผู้ป่วยต่างชาติและครอบครัวที่พักอยู่ในแทกู">
   <meta property="og:title" content="แนะนำสถานที่ท่องเที่ยว | Olla Guide">
-  <meta property="og:description" content="สถานที่น่าไป วิธีเดินทาง และวิธีเลือกที่พัก สำหรับผู้ป่วยต่างชาติและครอบครัวที่พักอยู่ในแทกู">
+  <meta property="og:description" content="สถานที่น่าไป วิธีเดินทาง ของกิน และที่พัก สำหรับผู้ป่วยต่างชาติและครอบครัวที่พักอยู่ในแทกู">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ollamnpsolution.com/th/travel.html">
   <meta property="og:image" content="https://ollamnpsolution.com/assets/og.jpg">
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=20261226a">
+  <link rel="stylesheet" href="../css/style.css?v=20261226b">
 </head>
 <body>
 <a class="sr-only" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -47,12 +47,17 @@
   </div>
 </header>
 <main id="main">
-  <section class="page-hero"><div class="container">
-    <span class="kicker">แนะนำสถานที่ท่องเที่ยว</span>
-    <h1>แนะนำสถานที่ท่องเที่ยว</h1>
+  <section class="page-hero has-ph"><div class="container">
+    <div class="ph-text">
+    <h1>แนะนำสถานที่<span class="nb">ท่องเที่ยว</span></h1>
     <p class="lead">รวมสถานที่น่าไปแยกตามเมือง สำหรับผู้ป่วยและผู้ติดตามระหว่างพำนัก โปรดวางแผนตามตารางการรักษาและอย่าหักโหม</p>
     <p class="travel-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>หน้านี้เป็นข้อมูลการท่องเที่ยว และแยกจากบริการทางการแพทย์</span></p>
-    <div class="chips" role="tablist" aria-label="เลือกเมือง" data-region-tabs></div>
+    </div>
+    <img class="hero-ph" src="../assets/photos/daegu-view.webp" alt="วิวเมืองแทกู" width="1200" height="800" fetchpriority="high">
+    <div class="chip-bar">
+      <div class="chips" role="tablist" aria-label="เลือกเมือง" data-region-tabs></div>
+      <nav class="chips" aria-label="ไปยังหัวข้อ"><a class="chip" href="#daegu-route">การเดินทาง</a><a class="chip" href="#eat">ของกิน</a><a class="chip" href="#stay">ที่พัก</a><a class="chip" href="#emergency">หมายเลขฉุกเฉิน</a></nav>
+    </div>
   </div></section>
 
   <section class="sec" id="places"><div class="container">
@@ -60,21 +65,61 @@
     <noscript><p>โปรดเปิด JavaScript ในเบราว์เซอร์เพื่อดูรายชื่อสถานที่</p></noscript>
   </div></section>
 
-  <section class="sec alt" id="stay"><div class="container">
-    <h2>วิธีเลือกที่พัก</h2>
-    <p class="sec-desc">สำนักงาน Olla M&amp;P Solution อยู่ที่อาคาร Mir Medi Tower เขตซูซอง แทกู สถานีที่ใกล้ที่สุดคือสถานีตลาดซูซอง (Suseong Market) รถไฟฟ้าใต้ดินสาย 3 โปรดตรวจสอบที่ตั้งของโรงพยาบาลก่อนเลือกที่พัก</p>
+  <section class="sec alt" id="eat"><div class="container">
+    <h2>ของกินใน<span class="nb">แทกู</span></h2>
+    <p class="sec-desc">อาหารขึ้นชื่อของแทกู 6 อย่าง หาร้านได้จากหนังสือแนะนำร้านอาหารด้านล่าง</p>
+    <div class="grid food-grid">
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-gukbap.webp" alt="ตาโรกุกบับ (Ttarogukbap)" width="680" height="454" loading="lazy"><div class="card-body"><h3>ตาโรกุกบับ (Ttarogukbap)<span class="ko" lang="ko">따로국밥</span></h3><p>ซุปเนื้อวัวรสเผ็ด เสิร์ฟข้าวแยกถ้วย</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-guksu.webp" alt="นูรึนกุกซู (Nureun guksu)" width="680" height="454" loading="lazy"><div class="card-body"><h3>นูรึนกุกซู (Nureun guksu)<span class="ko" lang="ko">누른국수</span></h3><p>เส้นแป้งสาลีบาง ๆ ในน้ำซุปปลาแอนโชวี่</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-mandu.webp" alt="นัปจักมันดู (Napjak mandu)" width="680" height="453" loading="lazy"><div class="card-body"><h3>นัปจักมันดู (Napjak mandu)<span class="ko" lang="ko">납작만두</span></h3><p>เกี๊ยวแผ่นแบนไส้น้อย ทอดแล้วกินกับซอสถั่วเหลืองปรุงรส</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-jjimgalbi.webp" alt="จิมกัลบีทงอินดง (Dongin-dong jjimgalbi)" width="680" height="454" loading="lazy"><div class="card-body"><h3>จิมกัลบีทงอินดง (Dongin-dong jjimgalbi)<span class="ko" lang="ko">동인동 찜갈비</span></h3><p>ซี่โครงวัวตุ๋นกับพริกป่นและกระเทียม</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-makchang.webp" alt="มักชังกูอี (Makchang gui)" width="680" height="454" loading="lazy"><div class="card-body"><h3>มักชังกูอี (Makchang gui)<span class="ko" lang="ko">막창구이</span></h3><p>เครื่องในวัวหรือหมูย่าง จิ้มกับซอสเต้าเจี้ยวเกาหลี</p></div></article>
+      <article class="card has-ph food"><img class="card-ph" src="../assets/photos/food-udon.webp" alt="ยากิอุด้ง (Yaki udon)" width="680" height="454" loading="lazy"><div class="card-body"><h3>ยากิอุด้ง (Yaki udon)<span class="ko" lang="ko">야끼우동</span></h3><p>เส้นอุด้งผัดเผ็ดกับอาหารทะเลและผัก</p></div></article>
+    </div>
+    <p class="credit">ภาพ: นครแทกู (daegu.go.kr), KOGL Type&nbsp;1</p>
+    <p class="caution"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>หลังผ่าตัดหรือทำหัตถการ โปรดถามแพทย์ก่อนว่าดื่มแอลกอฮอล์ กินของดิบ หรืออาหารรสเผ็ดได้หรือไม่</span></p>
+    <div class="card book">
+      <h3>หนังสือแนะนำร้านอาหารของเมือง<span class="nb">แทกู</span> “Another Day in Daegu”</h3>
+      <p>รวมร้านอาหาร 110 ร้านที่เมืองแทกูคัดเลือกโดยผ่านการพิจารณาของผู้เชี่ยวชาญ พร้อมเมนูแนะนำ เวลาเปิดปิด และที่อยู่ มีร้านอาหารเวียดนามและไทยด้วย</p>
+      <div class="btn-row"><a class="btn" href="https://daegufood.go.kr/data/2026_daegufood_ebook_eng.pdf" hreflang="en" target="_blank" rel="noopener">เปิดฉบับภาษาอังกฤษ (PDF, 25MB)</a></div>
+      <div class="book-more"><span>หนังสือในภาษาอื่น</span><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_kor.pdf" hreflang="ko" lang="ko" target="_blank" rel="noopener">한국어</a><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_chi.pdf" hreflang="zh-Hans" lang="zh-Hans" target="_blank" rel="noopener">中文</a><a class="chip" href="https://daegufood.go.kr/data/2026_daegufood_ebook_jap.pdf" hreflang="ja" lang="ja" target="_blank" rel="noopener">日本語</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="stay"><div class="container">
+    <div class="split text-first">
+      <div>
+        <h2>วิธีเลือกที่พัก</h2>
+        <p class="sec-desc">สำนักงาน Olla M&amp;P Solution อยู่ที่อาคาร Mir Medi Tower เขตซูซอง แทกู สถานีที่ใกล้ที่สุดคือสถานีตลาดซูซอง (Suseong Market) รถไฟฟ้าใต้ดินสาย 3 โปรดตรวจสอบที่ตั้งของโรงพยาบาลก่อนเลือกที่พัก</p>
+      </div>
+      <img class="split-ph" src="../assets/photos/hotel-room.webp" alt="ห้องพักโรงแรมที่มีเตียงและโต๊ะทำงาน" width="1000" height="667" loading="lazy">
+    </div>
     <div class="grid g2">
-      <div class="card"><h3>ใกล้โรงพยาบาล</h3><p>หากต้องไปโรงพยาบาลทุกวันหรือมีนัดตอนเช้า ควรเลือกที่พักที่เดินไปได้หรือนั่งแท็กซี่ไม่ไกล</p></div>
+      <div class="card"><h3>ใกล้<span class="nb">โรงพยาบาล</span></h3><p>หากต้องไปโรงพยาบาลทุกวันหรือมีนัดตอนเช้า ควรเลือกที่พักที่เดินไปได้หรือนั่งแท็กซี่ไม่ไกล</p></div>
       <div class="card"><h3>อาคารที่มีลิฟต์</h3><p>หลังผ่าตัดหรือทำหัตถการ การขึ้นลงบันไดอาจลำบาก โปรดตรวจสอบล่วงหน้าว่ามีลิฟต์</p></div>
       <div class="card"><h3>ห้องที่เงียบ</h3><p>ระหว่างพักฟื้น ห้องที่เงียบและห่างจากถนนใหญ่หรือย่านคึกคักจะช่วยให้พักผ่อนได้ดี</p></div>
       <div class="card"><h3>หากมากับผู้ติดตาม</h3><p>ลองพิจารณาห้องเตียงคู่ หรือที่พักที่มีครัวเล็ก ๆ</p></div>
     </div>
+    <div class="grid g2 find-stay">
+      <div class="card">
+        <h3>ที่พักแนะนำของเมือง<span class="nb">แทกู</span> “The Good Night”</h3>
+        <p>ที่พักที่เมืองแทกูแนะนำ มีรายชื่อโรงแรมที่มีห้องพักสำหรับผู้พิการแยกไว้ด้วย เว็บไซต์มีภาษาอังกฤษและเกาหลี</p>
+        <div class="btn-row"><a class="btn btn-line" href="https://thegoodnight.daegu.go.kr/en/" hreflang="en" target="_blank" rel="noopener">ดูเว็บไซต์ภาษาอังกฤษ</a><a class="text-link" href="https://thegoodnight.daegu.go.kr/kr/" hreflang="ko" target="_blank" rel="noopener">ภาษาเกาหลี</a></div>
+      </div>
+      <div class="card">
+        <span class="ad-tag">โฆษณา</span>
+        <h3>ค้นหาที่พักใน<span class="nb">แทกู</span>บน Agoda</h3>
+        <p>หากคุณจองผ่านปุ่มนี้ เราจะได้รับค่าคอมมิชชันจาก Agoda การจองและการยกเลิกดำเนินการโดย Agoda</p>
+        <div class="btn-row"><a class="btn btn-line" href="https://www.kqzyfj.com/click-101928729-17364407?sid=travel-th&amp;url=https%3A%2F%2Fwww.agoda.com%2Fth-th%2Fcity%2Fdaegu-kr.html" target="_blank" rel="sponsored noopener">ดูบน Agoda</a></div>
+      </div>
+    </div>
+    <p class="biz-line">คุณทำธุรกิจที่พัก ร้านอาหาร หรือการขนส่งในแทกูใช่ไหม <a class="text-link" href="partners.html#biz">ดูวิธีสมัคร</a></p>
   </div></section>
 
-  <section class="sec" id="emergency"><div class="container">
+  <section class="sec alt" id="emergency"><div class="container">
     <h2>หมายเลขฉุกเฉิน</h2>
     <p class="sec-desc">หากเกิดเหตุฉุกเฉินระหว่างอยู่ในเกาหลี โปรดโทร 119 ก่อน</p>
-    <ul class="hotlines"><li><strong>119</strong><span>เหตุฉุกเฉิน รถพยาบาล ดับเพลิง (24 ชั่วโมง)</span></li><li><strong>1339</strong><span>ศูนย์บริการของสำนักงานควบคุมและป้องกันโรคเกาหลี (โรคติดต่อ การกักกันโรค)</span></li><li><strong>1330</strong><span>สายด่วนท่องเที่ยวเกาหลี มีล่าม (24 ชั่วโมง จากต่างประเทศ +82-2-1330)</span></li><li><strong>1345</strong><span>ศูนย์ข้อมูลสำหรับชาวต่างชาติ (ตรวจคนเข้าเมืองและการพำนัก 20 ภาษา)</span></li></ul>
+    <ul class="hotlines"><li><strong>119</strong><span>เหตุฉุกเฉิน รถพยาบาล ดับเพลิง (24 ชั่วโมง)</span></li><li><strong>1339</strong><span>ศูนย์บริการของสำนักงานควบคุมและป้องกันโรคเกาหลี (โรคติดต่อ การกักกันโรค)</span></li><li><strong>1330</strong><span>สายด่วนท่องเที่ยวเกาหลี มีล่าม (24 ชั่วโมง จากต่างประเทศ <span class="nb">+82-2-1330</span>)</span></li><li><strong>1345</strong><span>ศูนย์ข้อมูลสำหรับชาวต่างชาติ (ตรวจคนเข้าเมืองและการพำนัก 20 ภาษา)</span></li></ul>
     <div class="btn-row"><a class="btn btn-line" href="medical.html#official">ดูข้อมูลหน่วยงานทางการเพิ่มเติม</a></div>
   </div></section>
 </main>
@@ -88,13 +133,15 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <p class="footer-brand"><span data-brand>Olla Guide</span> · Olla M&amp;P Solution (올라M&amp;P솔루션)</p>
+      <p class="footer-brand"><span data-brand>Olla Guide</span> · Olla M&amp;P Solution (<span class="nb">올라M&amp;P솔루션</span>)</p>
       <p class="footer-legal">ชื่อบริษัท: Olla M&amp;P Solution | ผู้บริหาร: Lim Taewan | เลขทะเบียนธุรกิจ <span class="nb">843-32-01668</span><br>
-        เลขทะเบียนผู้ประสานงานผู้ป่วยต่างชาติ A-2026-03-02-06726 (นครแทกู มีอายุ 2026.03.04~2029.03.03)<br>
+        เลขทะเบียนผู้ประสานงานผู้ป่วยต่างชาติ <span class="nb">A-2026-03-02-06726</span> (นครแทกู มีอายุ 2026.03.04~2029.03.03)<br>
         ที่อยู่: ห้อง 1301 ชั้น 13 อาคาร Mir Medi Tower, 414 Myeongdeok-ro, Suseong-gu, Daegu, เกาหลีใต้<br>
-        โทรและ WhatsApp: +82 10-3294-8988 | โทรจากในเกาหลีเท่านั้น: 1844-0625 (วันจันทร์-ศุกร์ 09:00-18:00 เวลาเกาหลี) | อีเมล: ollamnpsolution@gmail.com</p>
+        โทรและ WhatsApp: <span class="nb">+82 10-3294-8988</span> | โทรจากในเกาหลีเท่านั้น: 1844-0625 (วันจันทร์-ศุกร์ <span class="nb">09:00-18:00</span> เวลาเกาหลี) | อีเมล: ollamnpsolution@gmail.com</p>
+      <p class="footer-photo">ภาพโรงพยาบาลและห้องพักเป็นภาพประกอบเท่านั้น ไม่ใช่ภาพของบริษัทเรา โรงพยาบาล หรือที่พักแห่งใดแห่งหนึ่ง</p>
     </div>
     <div class="footer-links">
+      <a href="partners.html">ร่วมงานกับเรา</a>
       <a href="../en/privacy.html">นโยบายความเป็นส่วนตัว (สรุปภาษาอังกฤษ)</a>
       <a href="../privacy.html">นโยบายความเป็นส่วนตัว (ภาษาเกาหลี)<span data-until="2027-01-04T00:00:00+09:00"> (มีการเปลี่ยนแปลงวันที่ 4 ม.ค. 2027)</span></a>
       <a href="../terms.html">ข้อกำหนดการใช้งาน (ภาษาเกาหลี)<span data-until="2027-01-25T00:00:00+09:00"> (มีการเปลี่ยนแปลงวันที่ 25 ม.ค. 2027)</span></a>
@@ -103,7 +150,7 @@
   </div>
   <p class="copyright">&copy; <span data-year>2026</span> Olla M&amp;P Solution. All rights reserved.</p>
 </footer>
-<script src="../js/regions.js?v=20261226a"></script>
-<script src="../js/main.js?v=20261226a"></script>
+<script src="../js/regions.js?v=20261226b"></script>
+<script src="../js/main.js?v=20261226b"></script>
 </body>
 </html>
